@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Post } from '@nestjs/common';
-import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CitasService } from './citas.service.js';
+import { CreateCitaDto } from './dto/create-cita.dto.js';
 
 @ApiTags('Citas')
 @Controller('citas')
@@ -9,25 +10,8 @@ export class CitasController {
 
   @Post()
   @ApiOperation({ summary: 'Agendar una nueva cita validando el paciente' })
-  @ApiBody({
-    schema: {
-      type: 'object',
-      required: ['patientId', 'medicId', 'date', 'reason'],
-      properties: {
-        patientId: { type: 'number', example: 1 },
-        medicId: { type: 'number', example: 1 },
-        date: {
-          type: 'string',
-          format: 'date-time',
-          example: '2026-12-10T10:00:00.000Z',
-        },
-        reason: { type: 'string', example: 'Consulta general' },
-        notes: { type: 'string', example: 'Revisión anual' },
-      },
-    },
-  })
-  create(@Body() body: any) {
-    return this.citasService.create(body);
+  create(@Body() dto: CreateCitaDto) {
+    return this.citasService.create(dto);
   }
 
   @Get()
