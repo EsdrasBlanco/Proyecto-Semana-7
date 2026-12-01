@@ -19,23 +19,21 @@ async function bootstrap() {
 
   app.useGlobalFilters(new PrismaExceptionFilter());
 
-  const swaggerConfig = new DocumentBuilder()
-    .setTitle('API Clínica Salud Integral')
-    .setDescription(
-      'Documentación interactiva de los módulos de Pacientes y Médicos (NestJS + Prisma)',
-    )
+  const config = new DocumentBuilder()
+    .setTitle('Clínica Salud Integral')
+    .setDescription('API de la clínica, migrada a NestJS')
     .setVersion('1.0')
     .addBearerAuth()
     .build();
 
-  const documentFactory = () => SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api-docs', app, documentFactory);
+  const document = SwaggerModule.createDocument(app, config);
+  SwaggerModule.setup('api/docs', app, document);
 
   const port = process.env.PORT ?? 3000;
   await app.listen(port);
 
   console.log(`\nSERVIDOR CORRIENDO EN: http://localhost:${port}`);
-  console.log(`SWAGGER UI DISPONIBLE EN: http://localhost:${port}/api-docs`);
+  console.log(`SWAGGER UI DISPONIBLE EN: http://localhost:${port}/api/docs`);
   console.log(
     `PRISMA STUDIO: ejecuta "pnpm prisma:studio" (http://localhost:5555)\n`,
   );
