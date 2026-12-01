@@ -6,6 +6,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { PacientesModule } from './pacientes/pacientes.module.js';
 import { MedicosModule } from './medicos/medicos.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { UserModule } from './user/user.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -17,6 +18,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: 'project-nam',
     }),
     PrismaModule,
+    UserModule,
     AuthModule,
     PacientesModule,
     MedicosModule,
